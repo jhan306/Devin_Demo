@@ -1,0 +1,17 @@
+# Local secrets and config — contains your Devin API key. NEVER commit this.
+.env
+
+# Runtime-generated state snapshot
+data/state.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db

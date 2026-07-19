@@ -1,0 +1,85 @@
+{
+  "batch_id": "sec-backlog-2026-07-18",
+  "source": "staged reproduction of real advisories, deliberately pinned in jhan306/superset for a deterministic demo",
+  "findings": [
+    {
+      "id": "F1",
+      "package": "flask-cors",
+      "current_version": "4.0.1",
+      "target_version": "5.0.0",
+      "cve_id": "CVE-2024-6221",
+      "severity": "high",
+      "target_file": "requirements/base.txt",
+      "tier_hint": "auto-remediable",
+      "description": "Access-Control-Allow-Private-Network set to true by default, exposing private-network resources. Fixed in 4.0.2 (target 5.0.0). Clean, self-contained pin bump.",
+      "runtime_reachable": true,
+      "mock_outcome": "good",
+      "pr_url": "https://github.com/jhan306/superset/pulls?q=is%3Apr+is%3Aopen+flask-cors"
+    },
+    {
+      "id": "F2",
+      "package": "marshmallow",
+      "current_version": "3.20.1",
+      "target_version": "4.3.0",
+      "cve_id": null,
+      "severity": "high",
+      "target_file": "superset/charts/schemas.py",
+      "tier_hint": "breaking-risk",
+      "description": "marshmallow 3.x is EOL; 4.x carries breaking API changes (Schema.context removed in favor of contextvars, the ordered Meta option removed since order is preserved by default, pass_many renamed to pass_collection on pre/post hooks, base Field instantiation now errors). Requires reasoning over schema call sites, not a version bump.",
+      "runtime_reachable": true,
+      "mock_outcome": "good"
+    },
+    {
+      "id": "F3",
+      "package": "marshmallow-union",
+      "current_version": "0.1.15",
+      "target_version": "0.1.15.post1",
+      "cve_id": null,
+      "severity": "high",
+      "target_file": "superset/charts/schemas.py",
+      "tier_hint": "breaking-risk",
+      "description": "Union field compatibility must be updated in lockstep with the marshmallow 4 upgrade IN THE SAME FILE. Conflicts with F2 -> must be sequenced after it.",
+      "runtime_reachable": true,
+      "mock_outcome": "good"
+    },
+    {
+      "id": "F4",
+      "package": "tqdm",
+      "current_version": "4.66.0",
+      "target_version": "4.67.1",
+      "cve_id": null,
+      "severity": "medium",
+      "target_file": "requirements/development.txt",
+      "tier_hint": "auto-remediable",
+      "description": "Routine transitive dependency drift in the dev lockfile. Clean, independent bump — parallelizable.",
+      "runtime_reachable": true,
+      "mock_outcome": "good"
+    },
+    {
+      "id": "F5",
+      "package": "pygments",
+      "current_version": "2.14.0",
+      "target_version": "2.19.0",
+      "cve_id": "CVE-2022-40896",
+      "severity": "low",
+      "target_file": "requirements/base.txt",
+      "tier_hint": "auto-remediable",
+      "description": "Low-severity ReDoS in a syntax-highlighting path not reached by runtime request handling. Below the auto-remediation threshold -> escalate to a human.",
+      "runtime_reachable": false,
+      "mock_outcome": "good"
+    },
+    {
+      "id": "F6",
+      "package": "Pillow",
+      "current_version": "10.1.0",
+      "target_version": "11.0.0",
+      "cve_id": "CVE-2023-50447",
+      "severity": "high",
+      "target_file": "pyproject.toml",
+      "tier_hint": "auto-remediable",
+      "description": "Arbitrary code execution via PIL.ImageMath.eval. The mocked fix is deliberately BAD (lockfile does not actually resolve to the target) so the verification gate rejects it on camera.",
+      "runtime_reachable": true,
+      "mock_outcome": "bad"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+services:
+  orchestrator:
+    build: .
+    container_name: devin-fanout
+    ports:
+      - "8000:8000"
+    environment:
+      # MOCK_MODE=true by default — no creds needed. Override in .env for the
+      # real path. Compose reads .env automatically; it is optional here.
+      MOCK_MODE: "${MOCK_MODE:-true}"
+      MOCK_DELAY_MIN: "${MOCK_DELAY_MIN:-2.0}"
+      MOCK_DELAY_MAX: "${MOCK_DELAY_MAX:-6.0}"
+      FORK_REPO: "${FORK_REPO:-jhan306/superset}"
+      TARGET_BRANCH: "${TARGET_BRANCH:-demo/staged-cves}"
+      DEVIN_API_KEY: "${DEVIN_API_KEY:-}"
+      DEVIN_ORG_ID: "${DEVIN_ORG_ID:-}"
+      DEVIN_API_BASE: "${DEVIN_API_BASE:-https://api.devin.ai/v3}"
+      DEVIN_MODE: "${DEVIN_MODE:-normal}"
+    volumes:
+      # Surface the JSON state snapshot on the host for the demo / debugging.
+      - ./data:/app/data
