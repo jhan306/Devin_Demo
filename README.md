@@ -1,29 +1,7 @@
 # Devin Fan-Out CVE Remediation (demo)
 
 This is a small service that takes a batch of dependency CVE findings and clears
-them by running several Devin sessions at once. Independent fixes run in parallel.
-Fixes that touch the same file run one after another so they don't collide. Every
-fix goes through a verification gate before it counts as done, and anything the
-gate rejects gets handed back to a human.
-
-It runs in mock mode by default, so you can demo it without credentials or waiting
-on real agents. There is also a real path that calls the Devin API for one live
-session, so you can show the real integration working.
-
-## What is real and what is mocked
-
-Worth being clear about this up front:
-
-- The coordination is real. Triage, the parallel and sequential planning, the
-  gate, the metrics, and the dashboard are all working code.
-- The fleet is mocked by default. In mock mode each Devin session is a stand-in
-  that waits a few seconds and returns a canned result. No network calls, no
-  credentials, and nothing is changed on GitHub.
-- One session can be real. Set MOCK_MODE=false and run the real-session script to
-  dispatch a genuine Devin session that opens an actual pull request.
-
-Short version: the coordination layer is real, the fleet is simulated so the demo
-is repeatable, and one real session proves the API path.
+them by running several Devin sessions at once. 
 
 ## The findings it works on
 
@@ -46,60 +24,10 @@ rest become four chains that run at the same time: [F1], [F2 then F3], [F4], and
 [F6]. F2 and F3 both edit `superset/charts/schemas.py`, so they run in order in
 one chain. The others each touch a different file, so they run in parallel.
 
-If you talk about the marshmallow upgrade on camera, these are the actual 3 to 4
-breaking changes (checked against marshmallow's own upgrade guide):
-
-- `Schema.context` was removed. Use `contextvars` instead.
-- The `ordered` Meta option was removed, because field order is already preserved
-  by default in 4.x. You do not set `Meta.ordered = True` anymore.
-- `pass_many` on the pre/post hooks was renamed to `pass_collection`.
-- Instantiating the base `Field` class directly now raises an error.
-
-Do not say `strict` or `json_module` changed in 4. Both of those were 3.0 changes.
-
-## How to run it (Docker)
-
-You need Docker Desktop running. You do not need Python installed.
-
-1. Open a terminal in this folder.
-
-2. Create your env file from the example:
-
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-
-   MOCK_MODE is true by default, so no credentials are needed.
-
-3. Build and start the service:
-
-   ```powershell
-   docker compose up --build -d
-   ```
-
-4. Open the dashboard and leave it open. It refreshes once a second:
-
-   ```
-   http://localhost:8000/dashboard
-   ```
-
-5. Fire the batch of findings:
-
-   ```powershell
-   docker compose exec orchestrator python scripts/fire_event.py
-   ```
-
-6. Watch the dashboard. To run it again, just fire the batch again.
-
-When you are done:
-
-```powershell
-docker compose down
-```
 
 ## What happens during a run
 
-When you fire the batch, the service reads the six findings and, for each one:
+The service reads the six findings and, for each one:
 
 1. Triage. Decide whether to auto-fix it or send it straight to a human. F5 is low
    severity and not reachable at runtime, so it is escalated and no session runs.
