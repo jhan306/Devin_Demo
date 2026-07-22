@@ -6,9 +6,7 @@ them by running several Devin sessions at once.
 ## The findings it works on
 
 The demo runs against six dependency problems that were deliberately introduced
-into a fork of Apache Superset (branch `demo/staged-cves`). They are real,
-documented advisories pinned to vulnerable versions on purpose, so Devin has
-something genuine to fix.
+into a fork of Apache Superset (branch `demo/staged-cves`). 
 
 | id | package | staged version -> fix | advisory | file | severity | role in the demo |
 |----|---------|-----------------------|----------|------|----------|------------------|
